@@ -39,21 +39,27 @@
         body.append('email', email);
 
         fetch('api/lookup.php', { method: 'POST', body: body })
-            .then(function (res) { return res.json().then(function (data) { return { status: res.status, data: data }; }); })
+            .then(function (res) {
+                return res.text().then(function (text) {
+                    var data = null;
+                    try { data = JSON.parse(text); } catch (e) { /* not JSON */ }
+                    return { status: res.status, data: data, raw: text };
+                });
+            })
             .then(function (result) {
-                if (result.status === 404 || !result.data.found) {
-                    setStatus('We couldn\u2019t find a registration for this email. Check for typos, or try the address you used to register.');
+                if (!result.data) {
+                    setStatus('Unexpected server response (HTTP ' + result.status + '). Please try again.');
                     return;
                 }
-                if (!result.data.found) {
-                    setStatus('Something went wrong. Please try again.');
+                if (result.status === 404 || !result.data.found) {
+                    setStatus('We couldn\u2019t find a registration for this email. Check for typos, or try the address you used to register.');
                     return;
                 }
                 setStatus('Found you \u2014 your certificate is below.', true);
                 showCertificate(result.data);
             })
-            .catch(function () {
-                setStatus('Network error. Check your connection and try again.');
+            .catch(function (err) {
+                setStatus('Network error (' + (err && err.message ? err.message : 'request failed') + '). Check your connection and try again.');
             })
             .finally(function () {
                 lookupBtn.disabled = false;
