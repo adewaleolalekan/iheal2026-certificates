@@ -76,7 +76,7 @@
     function loadFonts() {
         var wanted = [
             '600 96px "Cormorant Garamond"',
-            '700 120px "Cormorant Garamond"',
+            'italic 700 140px "Cormorant Garamond"',
             '500 60px "Cormorant Garamond"',
             'italic 500 54px "Cormorant Garamond"',
             '600 36px "Manrope"',
@@ -227,9 +227,9 @@
         ctx.font = 'italic 500 52px "Cormorant Garamond", Georgia, serif';
         ctx.fillText('This is proudly presented to', W / 2, 500 + oy);
 
-        // Recipient name
+        // Recipient name — italic calligraphic style, distinct from the serif body
         ctx.fillStyle = ink;
-        var nameSize = fitFont(ctx, fullName, '"Cormorant Garamond", Georgia, serif', W - 480, 150, 56, '700');
+        var nameSize = fitFont(ctx, fullName, '"Cormorant Garamond", Georgia, serif', W - 480, 150, 56, 'italic 700');
         ctx.fillText(fullName, W / 2, 660 + oy);
         var nameWidth = ctx.measureText(fullName).width;
         ctx.strokeStyle = brass; ctx.lineWidth = 2.5;
@@ -264,9 +264,9 @@
         // Footer middle: convener signature block. With no signature image
         // configured, the space above the line stays blank for wet ink.
         if (sigImg) {
-            var sigW = 340;
+            var sigW = 300;
             var sigH = sigW * (sigImg.height / sigImg.width);
-            ctx.drawImage(sigImg, 990 - sigW / 2, 1182 - sigH, sigW, sigH);
+            ctx.drawImage(sigImg, 990 - sigW / 2, 1172 - sigH, sigW, sigH);
         }
         ctx.strokeStyle = ink; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(760, 1190); ctx.lineTo(1220, 1190); ctx.stroke();
