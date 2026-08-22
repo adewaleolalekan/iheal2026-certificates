@@ -1,0 +1,7 @@
+# No directory listings
+Options -Indexes
+
+# Never serve PHP source as plain text if PHP is misconfigured
+<FilesMatch "\.(csv|log)$">
+    Require all denied
+</FilesMatch>
