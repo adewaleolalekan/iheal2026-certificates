@@ -248,42 +248,42 @@
         ctx.fillText(CFG.conference_name || '', W / 2, 872 + oy);
         ctx.fillStyle = inkSoft;
         ctx.font = '500 46px "Cormorant Garamond", Georgia, serif';
-        ctx.fillText('held on ' + (CFG.conference_date || '') + ' \u00B7 ' + (CFG.conference_city || ''), W / 2, 950 + oy);
+        ctx.fillText('held on ' + (CFG.conference_date || '') + ' \u00B7 ' + (CFG.conference_city || ''), W / 2, 940 + oy);
 
         // Footer left: date block
         ctx.textAlign = 'left';
         ctx.fillStyle = ink;
         ctx.font = '600 38px Manrope, sans-serif';
-        ctx.fillText(CFG.conference_date || '', 180, 1160);
+        ctx.fillText(CFG.conference_date || '', 180, 1210);
         ctx.strokeStyle = ink; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(180, 1190); ctx.lineTo(640, 1190); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(180, 1240); ctx.lineTo(640, 1240); ctx.stroke();
         ctx.fillStyle = inkSoft;
         ctx.font = '600 32px Manrope, sans-serif';
-        ctx.fillText('DATE', 180, 1236);
+        ctx.fillText('DATE', 180, 1286);
 
         // Footer middle: convener signature block. With no signature image
         // configured, the space above the line stays blank for wet ink.
         if (sigImg) {
             var sigW = 300;
             var sigH = sigW * (sigImg.height / sigImg.width);
-            ctx.drawImage(sigImg, 990 - sigW / 2, 1172 - sigH, sigW, sigH);
+            ctx.drawImage(sigImg, 990 - sigW / 2, 1222 - sigH, sigW, sigH);
         }
         ctx.strokeStyle = ink; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(760, 1190); ctx.lineTo(1220, 1190); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(760, 1240); ctx.lineTo(1220, 1240); ctx.stroke();
         ctx.fillStyle = ink;
         ctx.font = '600 38px Manrope, sans-serif';
-        ctx.fillText(CFG.convener_name || '', 760, 1236);
+        ctx.fillText(CFG.convener_name || '', 760, 1286);
         ctx.fillStyle = inkSoft;
         ctx.font = '600 30px Manrope, sans-serif';
-        ctx.fillText((CFG.convener_title || '').toUpperCase(), 760, 1280);
+        ctx.fillText((CFG.convener_title || '').toUpperCase(), 760, 1326);
 
         // Footer right: QR + verify caption + cert ID
         makeQrImage(verifyUrl, function (qrImg) {
-            var qrSize = 264;
-            var pad = 16;
+            var qrSize = 240;
+            var pad = 14;
             var plate = qrSize + pad * 2;
             var qrX = W - 180 - plate;
-            var qrY = 900;
+            var qrY = 940;
 
             // QR backing plate
             ctx.fillStyle = '#ffffff';
@@ -295,9 +295,9 @@
             ctx.textAlign = 'center';
             ctx.fillStyle = inkSoft;
             ctx.font = '600 28px Manrope, sans-serif';
-            ctx.fillText('SCAN TO VERIFY', qrX + plate / 2, qrY + plate + 44);
-            ctx.font = '500 25px Manrope, sans-serif';
-            ctx.fillText('ID: ' + certId, qrX + plate / 2, qrY + plate + 84);
+            ctx.fillText('SCAN TO VERIFY', qrX + plate / 2, qrY + plate + 42);
+            ctx.font = '500 24px Manrope, sans-serif';
+            ctx.fillText('ID: ' + certId, qrX + plate / 2, qrY + plate + 80);
 
             finishDownload(fullName);
         });
