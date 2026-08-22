@@ -31,7 +31,7 @@ function read_attendees(string $csvPath): array {
     $colEmail = 0; $colFirst = 1; $colLast = 2;
     $firstRow = true;
 
-    while (($row = fgetcsv($handle)) !== false) {
+    while (($row = fgetcsv($handle, 0, ',', '"', '')) !== false) {
         if ($firstRow) {
             $firstRow = false;
             $normalized = array_map(
