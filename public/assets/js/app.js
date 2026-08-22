@@ -48,7 +48,8 @@
             })
             .then(function (result) {
                 if (!result.data) {
-                    setStatus('Unexpected server response (HTTP ' + result.status + '). Please try again.');
+                    var snippet = (result.raw || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
+                    setStatus('Unexpected server response (HTTP ' + result.status + ')' + (snippet ? ': ' + snippet : '.') + ' Please try again.');
                     return;
                 }
                 if (result.status === 404 || !result.data.found) {
